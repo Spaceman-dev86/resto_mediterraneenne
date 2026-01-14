@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L’appart Debourg — Invitation</title>
+
+  <!-- Typographies élégantes "dolce vita" (sans backend). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fbf7f0;          /* blanc cassé */
+      --paper: #ffffff;
+      --sand: #e9dcc9;        /* sable */
+      --beige: #f3eadc;
+      --ink: #1f2328;
+      --muted: rgba(31, 35, 40, .72);
+      --muted2: rgba(31, 35, 40, .55);
+      --accent: #b07a4b;      /* caramel/terracotta */
+      --olive: #6b7d3a;
+      --shadow: 0 18px 40px rgba(25, 26, 22, .10);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    body {
+      position: relative;
+      background: url('resto.webp') center / cover no-repeat fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(1200px 700px at 18% 10%, rgba(176, 122, 75, .12), transparent 60%),
+        radial-gradient(900px 550px at 88% 20%, rgba(107, 125, 58, .12), transparent 60%),
+        rgba(251, 247, 240, .82);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 22px 18px 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topHeader {
+      max-width: 940px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .heroCard {
+      max-width: 1080px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .topHeader {
+      padding: 10px 0 18px;
+      text-align: center;
+      border-radius: var(--radius2);
+      overflow: hidden;
+      border: 1px solid rgba(31,35,40,.10);
+      box-shadow: 0 14px 34px rgba(25, 26, 22, .08);
+      background: rgba(255,255,255,.72);
+    }
+
+    .topHeader h1 {
+      margin: 10px 0 0;
+    }
+
+    .topHeader .topKicker {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Header "hero" */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 10px;
+    }
+
+    .heroCard {
+      background: transparent;
+      box-shadow: none;
+      border-radius: var(--radius2);
+      overflow: hidden;
+      position: relative;
+      min-height: 200px;
+    }
+
+    .heroCard::before {
+      /* petit motif soleil discret */
+      content: "";
+      position: absolute;
+      inset: -120px -120px auto auto;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle at 50% 50%, rgba(176,122,75,.20), rgba(176,122,75,0) 60%);
+      filter: blur(1px);
+      pointer-events: none;
+    }
+
+    .heroInner {
+      padding: 28px 26px 24px;
+      display: grid;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .kicker .chip {
+      border: 1px solid rgba(107,125,58,.35);
+      background: rgba(107,125,58,.10);
+      color: rgba(107,125,58,.95);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+
+    h1 {
+      margin: 2px 0 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(40px, 5vw, 66px);
+      line-height: 1.02;
+      letter-spacing: -.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 60ch;
+    }
+
+    .metaRow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(31,35,40,.12);
+      background: rgba(255,255,255,.60);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      backdrop-filter: blur(6px);
+    }
+
+    .pill strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .sig {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(31,35,40,.08);
+    }
+
+    .sig .note {
+      font-size: 13px;
+      color: var(--muted2);
+      line-height: 1.5;
+    }
+
+    .sig .seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(176,122,75,.25);
+      background: radial-gradient(circle at 30% 30%, rgba(176,122,75,.22), rgba(176,122,75,.02));
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      color: rgba(176,122,75,.95);
+      font-weight: 800;
+      letter-spacing: .02em;
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    .heroImage {
+      border-radius: var(--radius2);
+      overflow: hidden;
+      border: 1px solid rgba(31,35,40,.10);
+      box-shadow: var(--shadow);
+      min-height: 360px;
+      position: relative;
+    }
+
+    .heroImage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.06) contrast(1.02);
+    }
+
+    .heroImage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.18));
+      pointer-events: none;
+    }
+
+    /* Sections */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .menuCenter {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .menuCard {
+      width: 100%;
+      max-width: 940px;
+    }
+
+    .menuCols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    .menuCols > div {
+      width: 100%;
+      max-width: 62ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(31,35,40,.10);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 34px rgba(25, 26, 22, .08);
+      overflow: hidden;
+    }
+
+    .cardInner {
+      padding: 18px 18px 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .cardTitle {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .menuCard .menuCols .cardTitle {
+      margin-bottom: 12px;
+    }
+
+    .cardTitle h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: -.01em;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: rgba(107,125,58,.95);
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border: 1px solid rgba(107,125,58,.35);
+      background: rgba(107,125,58,.10);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin: 2px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .item {
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(176,122,75,.16);
+      background: linear-gradient(180deg, rgba(243,234,220,.55), rgba(255,255,255,.55));
+      display: grid;
+      gap: 6px;
+    }
+
+    .item .name {
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .item .desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .photo {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(31,35,40,.10);
+      min-height: 260px;
+      position: relative;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.02);
+    }
+
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(650px 320px at 20% 10%, rgba(255,255,255,.08), rgba(0,0,0,.12));
+      pointer-events: none;
+    }
+
+    /* Form */
+    form {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(31,35,40,.18);
+      background: rgba(255,255,255,.75);
+      outline: none;
+      font: inherit;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    textarea:focus {
+      border-color: rgba(176,122,75,.55);
+      box-shadow: 0 0 0 4px rgba(176,122,75,.14);
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn {
+      border: 1px solid rgba(176,122,75,.45);
+      background: linear-gradient(180deg, rgba(176,122,75,.18), rgba(176,122,75,.08));
+      color: rgba(31,35,40,.92);
+      padding: 12px 14px;
+      border-radius: 999px;
+      font-weight: 750;
+      letter-spacing: .01em;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+      user-select: none;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(176,122,75,.14);
+      background: linear-gradient(180deg, rgba(176,122,75,.24), rgba(176,122,75,.10));
+    }
+
+    .btn:active { transform: translateY(0px); }
+
+    .btn.secondary {
+      border-color: rgba(31,35,40,.16);
+      background: rgba(255,255,255,.60);
+      font-weight: 650;
+    }
+
+    .counter {
+      font-size: 12px;
+      color: var(--muted2);
+    }
+
+    .preview {
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255,255,255,.55);
+      border: 1px dashed rgba(31,35,40,.18);
+      border-radius: 14px;
+      padding: 12px;
+      line-height: 1.6;
+    }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(31,35,40,.10);
+      color: var(--muted2);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .heroCard, .heroImage { min-height: 320px; }
+      .grid { grid-template-columns: 1fr; }
+      .menuCols { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 1fr; }
+      .photo { min-height: 220px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+      .btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topHeader" aria-label="Titre">
+      <h1>L’appart Debourg</h1>
+      <div class="topKicker" aria-label="Ambiance">
+        <span aria-hidden="true">☀️</span>
+        <span>Méditerranée</span>
+        <span aria-hidden="true">🍷</span>
+      </div>
+    </div>
+
+    <header class="hero" aria-label="En-tête">
+      <section class="heroCard">
+        <div class="heroInner">
+          <div class="kicker">
+            <span class="chip">Thême soirée vendredi?...</span>
+            <br>
+            <span>Ce soir, le chef vous propose une petite parenthèse méditerranéenne <br>(c'est surtout parce qu'il sait cuisiner que ca)</span>
+          </div>
+
+          <p class="subtitle">
+            Suite à un <strong>contretemps administratif</strong>
+            Le lieu de réception a changé : ça ne sera plus à “L’appart Debourg”, mais au
+            <strong>147 rue Paul Bert</strong>, qui ouvrira <strong>exceptionnellement ses portes</strong>.
+            <span><br>
+            <strong>Dress code</strong> : ce qui te fait sourire</span>
+          </p>
+
+          <div class="metaRow" aria-label="Informations">
+
+            <div class="sig">
+              <div class="note">
+                PS : le chef a exigé une seule règle :
+                <strong>venir avec ta bonne humeur</strong> (et éventuellement ton avis sur le menu).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="menuCenter" aria-label="Menu et boissons">
+        <article class="card menuCard">
+          <div class="cardInner">
+            <div class="menuCols" aria-label="Menu + boissons">
+              <div>
+                <div class="cardTitle">
+                  <h2>Menu</h2>
+                  <div class="tag">À partager</div>
+                </div>
+
+                <ul class="list" aria-label="Plats">
+                  <li class="item">
+                    <div class="name">Tartinade signature</div>
+                    <p class="desc">Rillettes de thon au fromage frais, citron & herbes</p>
+                  </li>
+                  <li class="item">
+                    <div class="name">Pain bagnat revisité</div>
+                    <p class="desc">Légumes du soleil et thon mariné </p>
+                  </li>
+                  <li class="item">
+                    <div class="name">Houmous maison</div>
+                    <p class="desc">Huile d’olive & paprika doux </p>
+                  </li>
+                  <li class="item">
+                    <div class="name">Tartinade d’artichaut & aubergine grillée</div>
+                    <p class="desc">Inspiration méditerranéenne </p>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="cardTitle">
+                  <h2>Boissons</h2>
+                  <div class="tag">Servies fraîches</div>
+                </div>
+
+                <ul class="list" aria-label="Boissons">
+                  <li class="item">
+                    <div class="name">Vin blanc Côtes-du-Rhône</div>
+                  </li>
+                </ul>
+
+                <div class="preview" aria-label="Note">
+                  <strong>Supplément :</strong> J'ai également un petit rhum arrangé au cas ou le vin blanc ne suffit pas 
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="split" aria-label="Ambiance et activités">
+        <div class="photo" aria-label="Photo rochers et mer">
+          <img src="roche.jpg" alt="Paysage rocheux méditerranéen" />
+        </div>
+
+        <article class="card" id="activites">
+          <div class="cardInner">
+            <div class="cardTitle">
+              <h2>Proposer des activités</h2>
+              <div class="tag">À toi de jouer</div>
+            </div>
+
+            <p class="hint">
+              Tu peux envoyer ici tes petites idées de divertissement <br>(au cas ou on a besoin de matériels ou de protections).
+              <br />
+              <em>Si tu préfères garder la surprise pour le jour J, c’est aussi parfaitement autorisé 😉</em>
+            </p>
+
+            <form id="ideasForm">
+              <label for="ideas">Tes idées</label>
+              <textarea
+                id="ideas"
+                name="ideas"
+                placeholder="Ex : danse, tir à l'arc, base jump..."
+                maxlength="800"
+                aria-describedby="counter"
+              ></textarea>
+
+              <div class="actions">
+                <div class="counter" id="counter">0 / 800</div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="submit" class="btn" id="validateBtn" aria-label="Valider et ouvrir WhatsApp">
+                    <span aria-hidden="true">📲</span>
+                    <span>Valider</span>
+                  </button>
+                </div>
+              </div>
+
+              
+            </form>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        <div>
+          
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Page 100% statique : aucune donnée n’est envoyée à un serveur.
+    // Le bouton construit un lien wa.me avec le texte encodé en URL.
+
+    (function () {
+      const PHONE = '33685139774'; // format international sans +
+
+      const form = document.getElementById('ideasForm');
+      const textarea = document.getElementById('ideas');
+      const counter = document.getElementById('counter');
+      const previewText = document.getElementById('previewText');
+      const fillExample = document.getElementById('fillExample');
+
+      function buildWhatsappMessage(userText) {
+        const clean = (userText || '').trim();
+
+        // Message court, élégant, et centré sur les idées.
+        // Important : WhatsApp interprète le contenu tel quel, donc on reste simple.
+        const header = "Hello ! Voici mes idées d’activités pour la soirée :";
+        const body = clean.length ? `\n\n${clean}` : "\n\n(Je garde la surprise pour le jour J.)";
+        const footer = "\n\nÀ très vite ✨";
+
+        return header + body + footer;
+      }
+
+      function updateCounterAndPreview() {
+        const value = textarea.value || '';
+        counter.textContent = `${value.length} / 800`;
+        if (previewText) previewText.textContent = buildWhatsappMessage(value);
+      }
+
+      // Init
+      updateCounterAndPreview();
+
+      textarea.addEventListener('input', updateCounterAndPreview);
+
+      fillExample.addEventListener('click', function () {
+        if (textarea.value.trim().length) return;
+        textarea.value = "- Petite balade (10-15 min) pour se mettre dans l’ambiance\n- Un dessert à partager\n- Une mini playlist ‘dolce vita’";
+        updateCounterAndPreview();
+        textarea.focus();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const message = buildWhatsappMessage(textarea.value);
+        const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+
+        // Ouvre WhatsApp (web ou app mobile selon l’appareil).
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>
